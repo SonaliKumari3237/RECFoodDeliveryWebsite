@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - FoodJunction</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2><i class="fas fa-utensils"></i> FoodJunction</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="restaurants.html" class="nav-link">Restaurants</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a href="cart.html" class="nav-link cart-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Restaurant Header -->
+    <section class="restaurant-header" id="restaurantHeader">
+        <div class="restaurant-banner">
+            <img id="restaurantBanner" src="" alt="Restaurant Banner">
+            <div class="restaurant-overlay"></div>
+        </div>
+        <div class="container">
+            <div class="restaurant-info">
+                <div class="restaurant-main-info">
+                    <h1 id="restaurantName">Loading...</h1>
+                    <p id="restaurantCuisine" class="restaurant-cuisine">Loading...</p>
+                    <div class="restaurant-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-star"></i>
+                            <span id="restaurantRating">0.0</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-clock"></i>
+                            <span id="restaurantDeliveryTime">0</span> mins
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-truck"></i>
+                            <span id="restaurantDeliveryFee">$0.00</span> delivery
+                        </div>
+                    </div>
+                </div>
+                <div class="restaurant-actions">
+                    <button class="btn-secondary" onclick="history.back()">
+                        <i class="fas fa-arrow-left"></i> Back to Restaurants
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Navigation -->
+    <section class="menu-navigation">
+        <div class="container">
+            <div class="menu-nav-wrapper">
+                <div class="menu-categories" id="menuCategories">
+                    <button class="category-btn active" data-category="all">All Items</button>
+                </div>
+                <div class="menu-search">
+                    <input type="text" id="menuSearch" placeholder="Search menu items..." class="menu-search-input">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Content -->
+    <section class="menu-content">
+        <div class="container">
+            <div class="menu-layout">
+                <!-- Menu Items -->
+                <div class="menu-items">
+                    <div id="menuItemsContainer">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cart Sidebar (Fixed) -->
+                <div class="cart-sidebar" id="cartSidebar">
+                    <div class="cart-header">
+                        <h3>Your Order</h3>
+                        <span class="cart-item-count">0 items</span>
+                    </div>
+                    
+                    <div class="cart-items" id="cartItems">
+                        <div class="empty-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <p>Your cart is empty</p>
+                            <small>Add items from the menu to get started</small>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-footer" id="cartFooter" style="display: none;">
+                        <div class="cart-total">
+                            <div class="subtotal-row">
+                                <span>Subtotal:</span>
+                                <span id="cartSubtotal">$0.00</span>
+                            </div>
+                            <div class="delivery-row">
+                                <span>Delivery:</span>
+                                <span id="cartDeliveryFee">$0.00</span>
+                            </div>
+                            <div class="total-row">
+                                <span>Total:</span>
+                                <span id="cartTotal">$0.00</span>
+                            </div>
+                        </div>
+                        <button class="btn-primary checkout-btn" onclick="goToCart()">
+                            Proceed to Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobile Cart Button -->
+    <div class="mobile-cart-button" id="mobileCartButton" style="display: none;">
+        <button class="btn-primary" onclick="toggleMobileCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="mobile-cart-count">0</span>
+            <span class="mobile-cart-total">$0.00</span>
+        </button>
+    </div>
+
+    <!-- Item Modal -->
+    <div class="modal-overlay" id="itemModal" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalItemName">Item Name</h3>
+                <button class="modal-close" onclick="closeItemModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-content">
+                <div class="modal-image">
+                    <img id="modalItemImage" src="" alt="Item Image">
+                </div>
+                <div class="modal-info">
+                    <p id="modalItemDescription" class="item-description">Item description</p>
+                    <div class="item-price">
+                        <span class="price" id="modalItemPrice">$0.00</span>
+                    </div>
+                    <div class="quantity-selector">
+                        <label>Quantity:</label>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="decreaseModalQuantity()">-</button>
+                            <span class="quantity" id="modalQuantity">1</span>
+                            <button class="quantity-btn" onclick="increaseModalQuantity()">+</button>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn-primary add-to-cart-btn" onclick="addModalItemToCart()">
+                            Add to Cart - <span id="modalTotalPrice">$0.00</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+      <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-utensils"></i> FoodJunction</h3>
+                    <p>Delivering happiness, one meal at a time.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook"></i></a>
+                        
+                        <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="restaurants.html">Restaurants</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> +919875489251</p>
+                    <p><i class="fas fa-envelope"></i> sonali440123@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Ramgarh Engineering College</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 FoodJunction. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/menu.js"></script>
+</body>
+</html>
